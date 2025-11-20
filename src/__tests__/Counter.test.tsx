@@ -23,7 +23,13 @@ it('starts at 0 and increments/decrements and resets', async () => {
 
 it('calls saveCount and shows saving indicator', async () => {
   const user = userEvent.setup();
-  const save = vi.fn(() => Promise.resolve());
+  let resolveSave: (() => void) | undefined;
+  const save = vi.fn(
+    () =>
+      new Promise<void>((resolve) => {
+        resolveSave = resolve;
+      }),
+  );
 
   render(<Counter saveCount={save} />);
 
@@ -32,6 +38,7 @@ it('calls saveCount and shows saving indicator', async () => {
 
   expect(screen.getByText('Saving...')).toBeInTheDocument();
 
+  resolveSave?.();
   await Promise.resolve();
 
   expect(save).toHaveBeenCalledWith(1);

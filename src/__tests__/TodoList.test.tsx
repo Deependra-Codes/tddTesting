@@ -4,6 +4,7 @@ import TodoList from '../components/TodoList';
 
 function setup() {
   const user = userEvent.setup();
+  window.localStorage.clear();
   render(<TodoList />);
   const input = screen.getByLabelText('New todo');
   const addButton = screen.getByText('Add');
