@@ -18,11 +18,11 @@ test('add, toggle, and filter todos', async ({ page }) => {
   const firstCheckbox = items.nth(0).getByRole('checkbox');
   await firstCheckbox.check();
 
-  await page.getByText('Active').click();
+  await page.getByRole('button', { name: 'Active' }).click();
   await expect(page.getByRole('listitem')).toHaveCount(1);
   await expect(page.getByText('Learn Playwright')).toBeVisible();
 
-  await page.getByText('Completed').click();
+  await page.getByRole('button', { name: 'Completed' }).click();
   await expect(page.getByRole('listitem')).toHaveCount(1);
   await expect(page.getByText('Learn Vitest')).toBeVisible();
 });
